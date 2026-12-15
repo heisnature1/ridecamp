@@ -5,16 +5,13 @@ import {
   Inbox,
   LayoutDashboard,
   LogOut,
-  NotebookPen,
   GalleryHorizontal,
-  SlidersHorizontal,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import Logo from "../components/Logo";
 import LeadDrawer from "../components/admin/LeadDrawer";
 import LeadsTable from "../components/admin/LeadsTable";
 import Overview from "../components/admin/Overview";
-import Sources from "../components/admin/Sources";
 import GalleryPanel from "../components/admin/GalleryPanel";
 import { Toasts, type ToastMessage } from "../components/admin/ui";
 import useLeads from "../lib/useLeads";
@@ -40,12 +37,11 @@ import {
   type GalleryPost,
 } from "../lib/galleryStore";
 
-type TabId = "overview" | "leads" | "sources" | "gallery";
+type TabId = "overview" | "leads" | "gallery";
 
 const TABS: { id: TabId; label: string; icon: typeof Inbox }[] = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "leads", label: "All leads", icon: Inbox },
-  { id: "sources", label: "Public forms", icon: NotebookPen },
   { id: "gallery", label: "Gallery", icon: GalleryHorizontal },
 ];
 
@@ -199,10 +195,6 @@ export default function Admin() {
           <h1 className="mt-2 font-display text-3xl font-bold text-navy md:text-5xl">
             Admin dashboard
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate md:text-base">
-            Everything visitors type into the public site: test rides, quotes, financing
-            applications, fleet requests and call backs, lands here as it is submitted.
-          </p>
         </div>
       </header>
 
@@ -277,15 +269,6 @@ export default function Admin() {
                 onExportCsv={exportCsv}
               />
             )}
-            {tab === "sources" && (
-              <Sources
-                leads={leads}
-                onViewLeads={(route) => {
-                  setFilters({ ...EMPTY_FILTERS, source: route });
-                  setTab("leads");
-                }}
-              />
-            )}
             {tab === "gallery" && (
               <GalleryPanel
                 posts={gallery}
@@ -339,11 +322,6 @@ export default function Admin() {
 
       <Toasts toasts={toasts} onDismiss={(id) => setToasts((t) => t.filter((x) => x.id !== id))} />
 
-      <p className="mx-auto mt-10 flex max-w-7xl items-center gap-2 px-4 text-[11px] text-slate md:px-8">
-        <SlidersHorizontal className="size-3.5" />
-        Database <code className="rounded bg-white px-1.5 py-0.5 font-mono">leads</code> ·
-        {leads.length} records saved. They stay until deleted here.
-      </p>
     </div>
   );
 }
